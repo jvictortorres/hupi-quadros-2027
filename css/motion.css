@@ -1,0 +1,78 @@
+/* Motion só é aplicado com JS ativo (.js) e sem preferência por movimento reduzido. */
+
+/* ---------- Loader ---------- */
+.loader{display:none}
+.js .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;align-content:center;gap:28px;background:var(--ink-3);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path 1s var(--ease-io)}
+.loader__mark{width:clamp(72px,9vw,112px);fill:url(#hupi-grad);animation:mark-in 1s var(--ease) both}
+.loader__bar{width:120px;height:2px;background:var(--line);overflow:hidden}
+.loader__bar span{display:block;height:100%;background:var(--grad);transform-origin:left;animation:bar 1s var(--ease-io) both}
+.is-loaded .loader{clip-path:polygon(0 0,100% 0,100% 0,0 0);pointer-events:none}
+@keyframes mark-in{from{opacity:0;transform:rotate(-90deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- Reveal genérico ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ---------- Texto dividido em palavras ---------- */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-right:.06em;margin-right:-.06em;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w > span{display:inline-block}
+.js .split .w > span{transform:translateY(105%) skewY(6deg);transition:transform 1s var(--ease);transition-delay:calc(var(--i,0) * 45ms)}
+.js .split.is-in .w > span{transform:none}
+
+/* ---------- Linhas de título (hero / cta) ---------- */
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line__in{display:inline-block}
+.js .line__in{transform:translateY(108%);transition:transform 1.2s var(--ease)}
+.js .line + .line .line__in{transition-delay:.1s}
+.js .is-in .line__in{transform:none}
+
+/* ---------- Wipe diagonal entre seções ---------- */
+.wipe{position:relative}
+.js .wipe{margin-top:calc(var(--ov) * -1);border-top:var(--ov) solid transparent;clip-path:polygon(0 calc((1 - var(--p,1)) * var(--ov) * 1.6),100% 0,100% 100%,0 100%)}
+
+/* ---------- Listras ---------- */
+.js .stripes i{--x:-130%;transition:transform 1.3s var(--ease);transition-delay:calc(var(--k) * 90ms)}
+.js .stripes.is-in i{--x:0%}
+
+/* ---------- Hero ---------- */
+.js .hero__frame .stage{opacity:0;transform:translate3d(8%,0,0) scale(.96);transition:opacity 1.4s var(--ease) .25s,transform 1.6s var(--ease) .25s}
+.js .hero.is-in .hero__frame .stage{opacity:1;transform:none}
+[data-parallax]{will-change:transform;transform:translate3d(0,calc(var(--py,0) * 1px),0)}
+
+/* ---------- Troca de cor do produto (wipe diagonal) ---------- */
+.product__visual .stage img{clip-path:polygon(120% 0,120% 0,100% 100%,100% 100%);transition:clip-path 1s var(--ease-io);z-index:1}
+.product__visual .stage img.is-active{clip-path:polygon(-20% 0,120% 0,100% 100%,-40% 100%);z-index:3}
+.product__visual .stage img.is-out{clip-path:polygon(-20% 0,120% 0,100% 100%,-40% 100%);z-index:2;transition:none}
+.product__cname{transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.product__cname.is-swap{opacity:0;transform:translateY(10px)}
+
+/* ---------- Cards ---------- */
+.js .cards .card{opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease),transform 1.1s var(--ease),clip-path .6s var(--ease)}
+.js .cards .card:nth-child(2){transition-delay:.1s}.js .cards .card:nth-child(3){transition-delay:.2s}
+.js .cards.is-in .card{opacity:1;transform:none}
+
+/* ---------- Pares / razões ---------- */
+.js .pairs li,.js .reasons li{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js .pairs.is-in li,.js .reasons.is-in li{opacity:1;transform:none}
+.js .steps li{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(.25s + var(--i,0) * 220ms)}
+.js .steps.is-in li{opacity:1;transform:none}
+.steps.is-in{--steps-p:1}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .js .reveal,.js .split .w > span,.js .line__in,.js .cards .card,.js .pairs li,.js .reasons li,.js .steps li,.js .hero__frame .stage{transform:none!important;transition:opacity .4s linear!important}
+  .js .wipe{clip-path:none;margin-top:0;border-top-width:0}
+  .js .stripes i{--x:0%;transition:none}
+  [data-parallax]{transform:none}
+  .product__ghost{transform:translate3d(0,-50%,0)!important}
+  .product__visual .stage img{transition:opacity .3s linear;clip-path:none;opacity:0}
+  .product__visual .stage img.is-active,.product__visual .stage img.is-out{opacity:1;clip-path:none}
+  .marquee__track{animation:none}
+  .js .loader{display:none}
+}
+
+/* hero espera o loader sair */
+.js:not(.is-loaded) .hero .reveal.is-in{opacity:0;transform:translateY(28px)}
+.js .hero .reveal:nth-of-type(1){--d:.15s}.js .hero__lead{--d:.45s}.js .hero__index{--d:.6s}
