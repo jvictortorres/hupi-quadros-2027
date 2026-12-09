@@ -9,7 +9,7 @@
   var products = [];
   var wipes = [], parallax = [];
   var lastY = window.scrollY;
-  var hdr;
+  var hdr, dirAcc = 0;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
@@ -70,8 +70,16 @@
     if (hdr) {
       hdr.classList.toggle("is-scrolled", y > 40);
       var menuOpen = document.querySelector(".hdr__nav.is-open");
-      if (!menuOpen) hdr.classList.toggle("is-hidden", y > lastY + 4 && y > vh * 0.8);
-      if (y < lastY - 4) hdr.classList.remove("is-hidden");
+      /* histerese: só esconde/mostra após ~80px de rolagem contínua na mesma direção
+         (evita o “pulo” com trackpad/inércia e com as seções fixas dos quadros) */
+      var dy = y - lastY;
+      if (dy !== 0) {
+        if (dirAcc * dy < 0) dirAcc = 0;
+        dirAcc += dy;
+      }
+      if (y < vh * 0.8 || menuOpen) { if (!menuOpen) hdr.classList.remove("is-hidden"); dirAcc = 0; }
+      else if (dirAcc > 80) { hdr.classList.add("is-hidden"); dirAcc = 0; }
+      else if (dirAcc < -80) { hdr.classList.remove("is-hidden"); dirAcc = 0; }
     }
     lastY = y;
 

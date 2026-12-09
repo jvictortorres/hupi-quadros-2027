@@ -31,8 +31,9 @@ Renders do Bandit devem ter fundo preto (a página funde o preto com o fundo esc
 ## Identidade visual
 Segue o Manual de Identidade Visual Hupi 2022: paleta `#FF626D`, `#FCAD72`, `#232227`, `#2E2C30`, branco;
 degradê `#FCAD72 → #FF626D`; listras diagonais como elemento complementar; logo sem alterações.
-Tipografia: Barlow (texto) e Barlow Semi Condensed (títulos). O manual pede Barlow Condensed nos títulos;
-para usá-la, coloque os `.woff2` em `assets/fonts/` e troque os `src` de “Barlow Display” em `css/tokens.css`.
+Tipografia (fontes embutidas em `css/tokens.css` como base64 para funcionar também no Safari ao abrir o arquivo local): Barlow (texto) e Barlow Semi Condensed (títulos). O manual pede Barlow Condensed nos títulos;
+para usá-la, converta os `.woff2` para base64 e troque os `src` (data URI) de “Barlow Display” em `css/tokens.css`.
+As fontes ficam embutidas (data URI) porque o Safari bloqueia fontes externas quando o `index.html` é aberto direto do computador.
 Fontes sob licença SIL Open Font License (`assets/fonts/OFL.txt`).
 
 ## Estrutura

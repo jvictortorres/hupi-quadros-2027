@@ -44,7 +44,8 @@
 
 /* ============ MANIFESTO ============ */
 .manifesto{background:var(--ink);padding-block:calc(var(--sec-y) + 20px) var(--sec-y)}
-.manifesto__statement{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(2.3rem,1.2rem + 4.6vw,6.2rem);line-height:.92;margin-top:28px;max-width:16ch;color:var(--white)}
+.manifesto__statement{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(2.3rem,1.2rem + 4.6vw,6.2rem);line-height:.92;margin-top:28px;max-width:22ch;color:var(--white)}
+@media (max-width:480px){.manifesto__statement{font-size:7.6vw}}   /* mantém o título em no máximo 3 linhas no celular */
 .pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,5vw,80px);margin-top:clamp(56px,8vw,112px);border-top:1px solid var(--line)}
 .pairs li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
 .pairs b{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(1.5rem,1rem + 1.6vw,2.6rem);line-height:1;color:var(--white)}

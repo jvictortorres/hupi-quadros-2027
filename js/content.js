@@ -10,8 +10,8 @@ window.HUPI_CONTENT = {
   /* ---------- dados que não mudam com o idioma ---------- */
   data: {
     contact: {
-      email: null,          // ex.: "comercial@hupi.com.br"
-      whatsapp: null        // só números, com DDI. ex.: "5511999999999"
+      email: "bender@jalim.com.br",   // contato comercial: Daniel Bender (questionário do cliente)
+      whatsapp: "5547999640004"       // +55 47 99964-0004. Instagram: @hupibr e @hupibikes (rodapé, em index.html)
     },
 
     products: [
@@ -22,9 +22,15 @@ window.HUPI_CONTENT = {
         theme: "light",                 // fundo claro (fotos de estúdio)
         img: { base: "whistler", sizes: [650, 1300] },
         colorways: [
-          { id: "azul",   swatch: ["#1d39b4", "#d9f21a"] },
-          { id: "branco", swatch: ["#f4f4f6", "#232227"] },
-          { id: "roxo",   swatch: ["#7d1d8c", "#2bb5a5"] }
+          { id: "amarelo", swatch: ["#f5b014", "#1d4fc4"] },
+          { id: "azul",    swatch: ["#1e6fe0", "#e8f21a"] },
+          { id: "branco",  swatch: ["#f4f4f6", "#111111"] },
+          { id: "cinza",   swatch: ["#3a3a42", "#2f35e0"] },
+          { id: "prata",   swatch: ["#9a9da3", "#f0f0f2"] },
+          { id: "raw",     swatch: ["#c9cacd", "#111111"] },
+          { id: "roxo",    swatch: ["#8a2be2", "#f4f4f6"] },
+          { id: "vinho",   swatch: ["#a3144a", "#f4f4f6"] },
+          { id: "preto",   swatch: ["#141414", "#ff2a45"] }
         ]
       },
       {
@@ -61,7 +67,7 @@ window.HUPI_CONTENT = {
       { key: "wheel",    whistler: null, bandit: null, strip: null },
       { key: "sizes",    whistler: null, bandit: null, strip: null },
       { key: "weight",   whistler: null, bandit: null, strip: null },
-      { key: "colors",   whistler: "3",  bandit: "3",  strip: "3" },
+      { key: "colors",   whistler: "9",  bandit: "3",  strip: "3" },
       { key: "price",    whistler: "@price", bandit: "@price", strip: "@price" }   // "@price" usa o preço do produto acima
     ]
   },
@@ -124,8 +130,8 @@ window.HUPI_CONTENT = {
         name: "Whistler",
         tagline: "A referência, renovada.",
         desc: "O quadro mais conhecido da Hupi chega à versão 9 com gráficos limpos, acentos em neon e acabamento de alto brilho. Desenho testado, visual novo.",
-        highlights: ["Versão 9 do quadro mais conhecido da marca", "Gráfico com respingo e filete fino", "Três cores para montar a grade"],
-        colors: { azul: "Azul + neon", branco: "Branco", roxo: "Roxo + verde-água" }
+        highlights: ["Versão 9 do quadro mais conhecido da marca", "Gráfico com respingo e filete fino", "Nove cores para montar a grade"],
+        colors: { amarelo: "Amarelo", azul: "Azul + neon", branco: "Branco", cinza: "Cinza + azul", prata: "Prata", raw: "Alumínio raw", roxo: "Roxo", vinho: "Vinho", preto: "Preto + vermelho" }
       },
       bandit: {
         name: "Bandit",
@@ -161,7 +167,7 @@ window.HUPI_CONTENT = {
       eyebrow: "Para o lojista",
       title: "Por que ter a linha 2027 na loja",
       reasons: [
-        ["Vitrine que chama", "Nove combinações de cor entre os três modelos. Dá para montar uma parede inteira sem repetir."],
+        ["Vitrine que chama", "Quinze combinações de cor entre os três modelos. Dá para montar uma parede inteira sem repetir."],
         ["Público certo para cada modelo", "Whistler para quem já conhece a marca, Bandit para quem quer novidade, Strip para o ciclista de rua."],
         ["Material de venda pronto", "Fotos e renders em alta para site, redes sociais e ponto de venda, junto com o pedido."],
         ["Marca que o cliente procura", "Hupi já é nome conhecido em dirt e street. O quadro novo chega com demanda."]
@@ -185,8 +191,7 @@ window.HUPI_CONTENT = {
       msg: "Olá! Quero saber mais sobre os quadros Hupi 2027 (Whistler, Bandit e Strip)."
     },
     footer: {
-      rights: "Hupi · Quadros 2027. Imagens ilustrativas; cores e grafismos podem variar no produto final.",
-      madeBy: "Apresentação por Mess Creative Studio"
+      rights: "Hupi · Quadros 2027. Imagens ilustrativas; cores e grafismos podem variar no produto final."
     }
   },
 
@@ -248,8 +253,8 @@ window.HUPI_CONTENT = {
         name: "Whistler",
         tagline: "The benchmark, renewed.",
         desc: "Hupi's best-known frame reaches version 9 with clean graphics, neon accents and a high-gloss finish. Proven design, fresh look.",
-        highlights: ["Version 9 of the brand's best-known frame", "Splash graphics with fine pinstripes", "Three colours to build your range"],
-        colors: { azul: "Blue + neon", branco: "White", roxo: "Purple + teal" }
+        highlights: ["Version 9 of the brand's best-known frame", "Splash graphics with fine pinstripes", "Nine colours to build your range"],
+        colors: { amarelo: "Yellow", azul: "Blue + neon", branco: "White", cinza: "Grey + blue", prata: "Silver", raw: "Raw aluminium", roxo: "Purple", vinho: "Burgundy", preto: "Black + red" }
       },
       bandit: {
         name: "Bandit",
@@ -285,7 +290,7 @@ window.HUPI_CONTENT = {
       eyebrow: "For retailers",
       title: "Why stock the 2027 line-up",
       reasons: [
-        ["A wall that stops people", "Nine colourways across three models. Fill a whole wall without repeating one."],
+        ["A wall that stops people", "Fifteen colourways across three models. Fill a whole wall without repeating one."],
         ["The right rider for each model", "Whistler for Hupi regulars, Bandit for riders who want something new, Strip for street riders."],
         ["Sales material included", "High-res photos and renders for your website, social media and shop floor, delivered with the order."],
         ["A brand riders ask for", "Hupi is a known name in dirt and street. The new frames arrive with demand already built."]
@@ -309,8 +314,7 @@ window.HUPI_CONTENT = {
       msg: "Hi! I'd like to know more about the Hupi 2027 frames (Whistler, Bandit and Strip)."
     },
     footer: {
-      rights: "Hupi · 2027 Frames. Images for illustration; colours and graphics may vary on the final product.",
-      madeBy: "Presentation by Mess Creative Studio"
+      rights: "Hupi · 2027 Frames. Images for illustration; colours and graphics may vary on the final product."
     }
   }
 };
