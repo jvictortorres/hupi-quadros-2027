@@ -2,7 +2,7 @@
 .stripes{position:absolute;overflow:hidden;pointer-events:none;--bar:5.5%;--step:15%}
 .stripes i{position:absolute;left:-50%;top:calc(50% + (var(--k) - 2) * var(--step));width:200%;height:var(--bar);margin-top:calc(var(--bar) / -2);background:var(--grad);transform:rotate(-45deg) translateX(var(--x,0%))}
 .stripes i:nth-child(1){--k:0}.stripes i:nth-child(2){--k:1}.stripes i:nth-child(3){--k:2}.stripes i:nth-child(4){--k:3}.stripes i:nth-child(5){--k:4}
-.stripes--hero{top:0;right:0;width:min(34vw,500px);aspect-ratio:1;z-index:0;--bar:5%;--step:13%;clip-path:polygon(0 0,100% 0,100% 100%)}
+.stripes--hero{top:0;right:0;width:min(62vw,900px);aspect-ratio:1;z-index:0;--bar:5%;--step:13%;clip-path:polygon(0 0,100% 0,100% 100%)}
 .stripes--corner{top:0;right:0;width:min(36vw,460px);aspect-ratio:1;--bar:4%;--step:12%;opacity:.9}
 .stripes--cta{bottom:0;right:0;width:min(44vw,640px);aspect-ratio:1;--bar:5%;--step:13%;clip-path:polygon(100% 0,100% 100%,0 100%)}
 @media (max-width:767px){.stripes--cta{width:70vw;opacity:.5}}
@@ -14,9 +14,9 @@
 .stage--light{mix-blend-mode:multiply}   /* fotos com fundo branco se fundem à placa clara */
 
 /* ============ HERO ============ */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-block:calc(var(--hdr-h) + 40px) clamp(40px,7vh,88px);background:radial-gradient(120% 80% at 80% 30%,#2b2930 0%,var(--ink-3) 60%);overflow:hidden;isolation:isolate}
-.hero__frame{mix-blend-mode:screen;position:absolute;z-index:1;right:-6vw;top:calc(var(--hdr-h) + 8vh);width:min(70vw,1120px);pointer-events:none}
-.hero__frame .stage{aspect-ratio:2000/1131;mix-blend-mode:normal}
+.hero{--mq-h:calc(clamp(1.6rem,1rem + 2.4vw,3.2rem) + 28px);position:relative;min-height:calc(100svh - var(--mq-h) + 28px);display:flex;align-items:flex-end;padding-block:calc(var(--hdr-h) + 40px) clamp(40px,7vh,88px);background:radial-gradient(120% 80% at 80% 30%,#2b2930 0%,var(--ink-3) 60%);overflow:hidden;isolation:isolate}
+.hero__frame{position:absolute;z-index:1;right:7vw;top:calc(var(--hdr-h) + 6vh);width:min(52vw,840px);pointer-events:none}
+.hero__frame .stage{aspect-ratio:1214/984;mix-blend-mode:normal}
 .hero__inner{position:relative;z-index:2}
 .hero__title{font-size:var(--fs-hero);margin-block:18px 26px;color:var(--white)}
 .hero__title .line + .line{margin-top:-.02em}
@@ -31,7 +31,7 @@
 @keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
 @media (max-width:767px){
   .hero{flex-direction:column;justify-content:flex-end}
-  .hero__frame{position:relative;right:auto;top:auto;width:132vw;margin:0 -16vw 4vh -16vw;order:-1}
+  .hero__frame{position:relative;right:auto;top:auto;width:100vw;margin:0 0 4vh 0;order:-1}
   .stripes--hero{width:96vw;top:var(--hdr-h)}
   .cue{display:none}
 }
