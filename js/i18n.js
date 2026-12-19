@@ -1,8 +1,10 @@
-/* i18n: PT / EN. Lê window.HUPI_CONTENT, aplica em [data-i18n] e [data-i18n-attr]. */
+/* i18n: EN (padrão) / PT / ES. Lê window.HUPI_CONTENT, aplica em [data-i18n] e [data-i18n-attr]. */
 (function () {
   "use strict";
   var C = window.HUPI_CONTENT;
-  var LANGS = ["pt", "en"];
+  var LANGS = ["en", "pt", "es"];
+  var DEFAULT = "en";
+  var HTML_LANG = { en: "en", pt: "pt-BR", es: "es" };
   var KEY = "hupi2027:lang";
   var listeners = [];
 
@@ -23,8 +25,7 @@
       var s = localStorage.getItem(KEY);
       if (s && LANGS.indexOf(s) > -1) return s;
     } catch (e) {}
-    var n = (navigator.languages && navigator.languages[0]) || navigator.language || "pt";
-    return /^pt/i.test(n) ? "pt" : "en";
+    return DEFAULT; /* público estrangeiro: sempre abre em inglês */
   }
 
   var I = {
@@ -32,11 +33,11 @@
     langs: LANGS,
     t: function (path) {
       var v = get(C[I.lang], path);
-      return v == null ? get(C.pt, path) : v;
+      return v == null ? get(C.en, path) : v;
     },
     /* valor de dado que pode ser string ou {pt,en} */
     pick: function (v) {
-      if (v && typeof v === "object") return v[I.lang] != null ? v[I.lang] : v.pt;
+      if (v && typeof v === "object") return v[I.lang] != null ? v[I.lang] : v.en;
       return v;
     },
     esc: esc,
@@ -61,15 +62,15 @@
           if (v != null) el.setAttribute(p[0].trim(), v);
         });
       });
-      root.querySelectorAll("[data-l10n-pt]").forEach(function (el) {
-        el.textContent = el.getAttribute("data-l10n-" + I.lang) || el.getAttribute("data-l10n-pt");
+      root.querySelectorAll("[data-l10n-en]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-l10n-" + I.lang) || el.getAttribute("data-l10n-en");
       });
     },
 
     set: function (lang, opts) {
       if (LANGS.indexOf(lang) < 0) return;
       I.lang = lang;
-      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+      document.documentElement.lang = HTML_LANG[lang];
       document.title = I.t("meta.title");
       var d = document.querySelector('meta[name="description"]');
       if (d) d.setAttribute("content", I.t("meta.description"));

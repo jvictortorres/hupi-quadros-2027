@@ -6,13 +6,26 @@
 
   function $(sel) { return document.querySelector(sel); }
   function tbc() { return '<span class="tbc" data-i18n="ui.tbc">' + I.esc(I.t("ui.tbc")) + "</span>"; }
+  function l10n(cls, v) {
+    return "<span" + (cls ? ' class="' + cls + '"' : "") + ' data-l10n-en="' + I.esc(v.en) + '" data-l10n-pt="' + I.esc(v.pt != null ? v.pt : v.en) +
+      '" data-l10n-es="' + I.esc(v.es != null ? v.es : (v.pt != null ? v.pt : v.en)) + '"></span>';
+  }
   function val(v) {
     if (v == null || v === "") return tbc();
-    if (typeof v === "object") return '<span data-l10n-pt="' + I.esc(v.pt) + '" data-l10n-en="' + I.esc(v.en || v.pt) + '"></span>';
+    if (typeof v === "object") return l10n("", v);
     return I.esc(v);
   }
-  function priceHtml(p) {
-    return '<span class="price__v" data-l10n-pt="' + I.esc(p.price.pt) + '" data-l10n-en="' + I.esc(p.price.en || p.price.pt) + '"></span>';
+  /* valor de preço: número/texto em USD ou null (a confirmar) */
+  function usd(v) {
+    return v == null || v === "" ? 'USD ' + tbc() : '<span class="price__v">USD $' + I.esc(v) + "</span>";
+  }
+  function tierLabel(key) {
+    return D.tiers.filter(function (t) { return t.key === key; })[0].label;
+  }
+  function tiersHtml(p) {
+    return '<dl class="tiers">' + D.tiers.map(function (t) {
+      return "<div><dt>" + I.esc(t.label) + "</dt><dd>" + usd(p.price[t.key]) + "</dd></div>";
+    }).join("") + "</dl>";
   }
   function swatchBg(colors) {
     if (colors.length === 1) return colors[0];
@@ -39,7 +52,7 @@
 
   /* Manifesto: pares */
   var pairs = $('[data-render="pairs"]');
-  pairs.innerHTML = C.pt.manifesto.pairs.map(function (_, i) {
+  pairs.innerHTML = C.en.manifesto.pairs.map(function (_, i) {
     return '<li style="--i:' + i + '"><b data-i18n="manifesto.pairs.' + i + '.0"></b><span data-i18n="manifesto.pairs.' + i + '.1"></span></li>';
   }).join("");
 
@@ -68,12 +81,12 @@
       return '<button type="button" class="swatch" data-i="' + i + '" aria-pressed="' + (i === 0) + '" data-i18n-attr="aria-label:' + k + "colors." + cw.id + '">' +
         '<span style="background:' + swatchBg(cw.swatch) + '"></span></button>';
     }).join("");
-    var hl = C.pt.products[p.id].highlights.map(function (_, i) {
+    var hl = C.en.products[p.id].highlights.map(function (_, i) {
       return '<li data-i18n="' + k + "highlights." + i + '"></li>';
     }).join("");
     var dots = p.colorways.map(function (_, i) { return "<i" + (i === 0 ? ' class="is-on"' : "") + "></i>"; }).join("");
 
-    return '<section class="product product--' + p.theme + (light ? " is-light" : "") + ' wipe" id="' + p.id + '" data-product="' + p.id + '" style="--steps:' + p.colorways.length + '">' +
+    return '<section class="product product--' + p.tone + (p.tone === "light" ? " is-light" : "") + " img-" + p.theme + ' wipe" id="' + p.id + '" data-product="' + p.id + '" style="--steps:' + p.colorways.length + '">' +
       '<div class="product__sticky">' +
         '<div class="product__ghost" aria-hidden="true" data-i18n="' + k + 'name"></div>' +
         '<div class="product__grid wrap">' +
@@ -83,7 +96,7 @@
             '<p class="product__tagline reveal" data-i18n="' + k + 'tagline"></p>' +
             '<p class="product__desc reveal" data-i18n="' + k + 'desc"></p>' +
             '<ul class="product__hl reveal">' + hl + "</ul>" +
-            '<p class="product__price reveal"><span class="product__price-l" data-i18n="ui.priceFrom"></span>' + priceHtml(p) + ' <span class="tbc" data-i18n="ui.pricePh"></span></p>' +
+            '<div class="product__price reveal"><span class="product__price-l" data-i18n="ui.priceFrom"></span>' + tiersHtml(p) + "</div>" +
           "</div>" +
           '<div class="product__visual">' +
             '<div class="stage stage--' + p.theme + '" style="--ar:' + ar + '" role="img">' + imgs + "</div>" +
@@ -102,24 +115,27 @@
     return '<th scope="col"><span>' + p.num + '</span><span class="grad-off" data-i18n="products.' + p.id + '.name"></span></th>';
   }).join("") + "</tr></thead>";
   var body = "<tbody>" + D.specs.map(function (row) {
-    return '<tr><th scope="row" data-i18n="compare.rows.' + row.key + '"></th>' + D.products.map(function (p) {
+    var rowHead = row.tier
+      ? '<th scope="row"><span data-i18n="compare.rows.price"></span> <b class="tier">' + I.esc(tierLabel(row.tier)) + "</b></th>"
+      : '<th scope="row" data-i18n="compare.rows.' + row.key + '"></th>';
+    return "<tr>" + rowHead + D.products.map(function (p) {
       var extra = "";
       if (row.key === "colors") {
         extra = '<span class="dots" aria-hidden="true">' + p.colorways.map(function (cw) {
           return '<i style="background:' + swatchBg(cw.swatch) + '"></i>';
         }).join("") + "</span>";
       }
-      var cell = row[p.id] === "@price" ? priceHtml(p) + ' <span class="tbc" data-i18n="ui.pricePh"></span>' : val(row[p.id]);
+      var cell = row.tier ? usd(p.price[row.tier]) : val(row[p.id]);
       return '<td data-label="">' + cell + extra + "</td>";
     }).join("") + "</tr>";
   }).join("") + "</tbody>";
   $('[data-render="compare"]').innerHTML = '<table class="spec">' + head + body + "</table>";
 
   /* Lojista */
-  $('[data-render="reasons"]').innerHTML = C.pt.dealers.reasons.map(function (_, i) {
+  $('[data-render="reasons"]').innerHTML = C.en.dealers.reasons.map(function (_, i) {
     return '<li style="--i:' + i + '"><h3 data-i18n="dealers.reasons.' + i + '.0"></h3><p data-i18n="dealers.reasons.' + i + '.1"></p></li>';
   }).join("");
-  $('[data-render="steps"]').innerHTML = C.pt.dealers.steps.map(function (s, i) {
+  $('[data-render="steps"]').innerHTML = C.en.dealers.steps.map(function (s, i) {
     return '<li style="--i:' + i + '"><span class="n">0' + (i + 1) + '</span><h4 data-i18n="dealers.steps.' + i + '.0"></h4>' +
       '<p data-i18n="dealers.steps.' + i + '.1"></p>' +
       '<p class="when"><span data-i18n="dealers.stepWhen"></span> <span data-step-when="' + i + '"></span></p></li>';
@@ -159,7 +175,7 @@
       out += '<span class="btn btn--primary" aria-disabled="true">' + I.esc(I.t("contact.whatsapp")) + " " + tbc() + "</span>";
     }
     if (c.email) {
-      out += '<a class="btn btn--ghost" href="mailto:' + I.esc(c.email) + "?subject=" + encodeURIComponent(I.t("meta.title")) + "&body=" + msg + '">' + I.esc(I.t("contact.email")) + arrow + "</a>";
+      out += '<a class="btn btn--ghost" href="mailto:' + I.esc(c.email) + "?" + (c.cc ? "cc=" + encodeURIComponent(c.cc) + "&" : "") + "subject=" + encodeURIComponent(I.t("meta.title")) + "&body=" + msg + '">' + I.esc(I.t("contact.email")) + arrow + "</a>";
     } else {
       out += '<span class="btn btn--ghost" aria-disabled="true">' + I.esc(I.t("contact.email")) + " " + tbc() + "</span>";
     }

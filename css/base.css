@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .hdr__nav.is-open li{opacity:1;transform:none}
   .hdr__nav.is-open li:nth-child(2){transition-delay:.04s}.hdr__nav.is-open li:nth-child(3){transition-delay:.08s}
   .hdr__nav.is-open li:nth-child(4){transition-delay:.12s}.hdr__nav.is-open li:nth-child(5){transition-delay:.16s}
-  .hdr__nav.is-open li:nth-child(6){transition-delay:.2s}.hdr__nav.is-open li:nth-child(7){transition-delay:.24s}
+  .hdr__nav.is-open li:nth-child(6){transition-delay:.2s}.hdr__nav.is-open li:nth-child(7){transition-delay:.24s}.hdr__nav.is-open li:nth-child(8){transition-delay:.28s}
   .hdr__nav a[aria-current="true"]{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
 
