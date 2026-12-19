@@ -21,6 +21,7 @@
 
   /* apoio */
   --plate:#EFEDF1;
+  --plate-2:#DEDBE4;   /* fundo das seções claras de produto: mais escuro que a foto (#F2F1F6) para dar contraste */
   --text:#F4F3F5;
   --muted:rgba(244,243,245,.66);
   --line:rgba(255,255,255,.12);

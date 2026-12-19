@@ -1,7 +1,7 @@
 /*
- * HUPI · Quadros 2027 — conteúdo da apresentação (PT / EN)
+ * HUPI · Quadros 2027 — conteúdo da apresentação (EN padrão / PT / ES)
  * ---------------------------------------------------------
- * Edite somente este arquivo para trocar textos, specs, cores e contatos.
+ * Edite somente este arquivo para trocar textos, specs, cores, preços e contatos.
  * Qualquer valor `null` aparece na página como “a confirmar” / “TBC”.
  * Imagens ficam em assets/img (nome-1300.webp / nome-650.webp ou -2000/-1000).
  */
@@ -10,16 +10,45 @@ window.HUPI_CONTENT = {
   /* ---------- dados que não mudam com o idioma ---------- */
   data: {
     contact: {
-      email: "bender@jalim.com.br",   // contato comercial: Daniel Bender (questionário do cliente)
-      whatsapp: "5547999640004"       // +55 47 99964-0004. Instagram: @hupibr e @hupibikes (rodapé, em index.html)
+      email: "denis@hupishop.com",    // contato comercial
+      cc: "bender@jalim.com.br",      // cópia do e-mail
+      whatsapp: "5547997113779"       // +55 47 99711-3779. Instagram: @hupibikes (rodapé, em index.html)
     },
 
+    /* condições de preço (iguais em todos os idiomas). Valores em USD. */
+    tiers: [
+      { key: "fcl40",    label: "40HC FCL" },
+      { key: "fcl40mix", label: "40HC FCL Mix" },
+      { key: "fcl20",    label: "20HC FCL" },
+      { key: "lcl",      label: "LCL" }
+    ],
+
+    /* price.<condição>: número/texto em USD (ex.: "1,250.00") ou null = a confirmar */
     products: [
       {
-        id: "whistler",
-        price: { pt: "R$ 0.000,00", en: "R$ 0,000.00" },   // PLACEHOLDER: troque pelo preço sugerido
+        id: "naja",
+        price: { fcl40: null, fcl40mix: null, fcl20: null, lcl: null },
         num: "01",
+        theme: "light",
+        tone: "light",                    // fundo da seção: alterna claro/escuro
+        img: { base: "naja", sizes: [650, 1300] },
+        colorways: [
+          { id: "azul",    swatch: ["#8fc4e0", "#1a2fa8"] },
+          { id: "militar", swatch: ["#6b6a2a", "#111111"] },
+          { id: "areia",   swatch: ["#c9c0a0", "#111111"] },
+          { id: "chumbo",  swatch: ["#4a525c", "#111111"] },
+          { id: "preto",   swatch: ["#141414", "#e8e8ea"] },
+          { id: "prata",   swatch: ["#b9bbc0", "#111111"] },
+          { id: "limao",   swatch: ["#8fd11b", "#111111"] },
+          { id: "roxo",    swatch: ["#6a2aa0", "#f4f4f6"] }
+        ]
+      },
+      {
+        id: "whistler",
+        price: { fcl40: null, fcl40mix: null, fcl20: null, lcl: null },
+        num: "02",
         theme: "light",                 // fundo claro (fotos de estúdio)
+        tone: "dark",                    // fundo da seção: alterna claro/escuro
         img: { base: "whistler", sizes: [650, 1300] },
         colorways: [
           { id: "amarelo", swatch: ["#f5b014", "#1d4fc4"] },
@@ -34,49 +63,51 @@ window.HUPI_CONTENT = {
         ]
       },
       {
-        id: "bandit",
-        price: { pt: "R$ 0.000,00", en: "R$ 0,000.00" },   // PLACEHOLDER: troque pelo preço sugerido
-        num: "02",
-        theme: "dark",                  // renders sobre preto
-        img: { base: "bandit", sizes: [1000, 2000] },
-        colorways: [
-          { id: "preto-azul",   swatch: ["#111111", "#1e7bff"] },
-          { id: "preto-neon",   swatch: ["#1b1b1b", "#ff8a1f", "#ff2fa0", "#2ec5ff"] },
-          { id: "roxo-sunset",  swatch: ["#4b1c9e", "#ffb020", "#ff2f9a"] }
-        ]
-      },
-      {
         id: "strip",
-        price: { pt: "R$ 0.000,00", en: "R$ 0,000.00" },   // PLACEHOLDER: troque pelo preço sugerido
+        price: { fcl40: null, fcl40mix: null, fcl20: null, lcl: null },
         num: "03",
         theme: "light",
+        tone: "light",                    // fundo da seção: alterna claro/escuro
         img: { base: "strip", sizes: [650, 1300] },
         colorways: [
           { id: "preto-azul",   swatch: ["#111111", "#2a9df4"] },
           { id: "preto-branco", swatch: ["#111111", "#ffffff"] },
           { id: "preto-rosa",   swatch: ["#111111", "#f08cb8"] }
         ]
+      },
+      {
+        id: "bandit",
+        price: { fcl40: null, fcl40mix: null, fcl20: null, lcl: null },
+        num: "04",
+        theme: "light",                 // fotos de estúdio (fundo claro)
+        tone: "dark",                    // fundo da seção: alterna claro/escuro
+        img: { base: "bandit", sizes: [650, 1024] },
+        colorways: [
+          { id: "preto-dourado", swatch: ["#111111", "#b8995a"] },
+          { id: "preto-azul",    swatch: ["#111111", "#3b8fd9"] },
+          { id: "preto-rosa",    swatch: ["#111111", "#d0509a"] }
+        ]
       }
     ],
 
-    /* linhas da tabela comparativa: chave -> valor por quadro (null = a confirmar)
-       Para valores que dependem do idioma, use { pt: "...", en: "..." } */
+    /* linhas da tabela comparativa: chave -> valor por quadro (null = a confirmar).
+       Valor que depende do idioma: { en: "...", pt: "...", es: "..." }.
+       { tier: "..." } = linha de preço daquela condição (data.tiers). */
     specs: [
-      { key: "use",      whistler: null, bandit: null, strip: null },
-      { key: "material", whistler: null, bandit: null, strip: null },
-      { key: "wheel",    whistler: null, bandit: null, strip: null },
-      { key: "sizes",    whistler: null, bandit: null, strip: null },
-      { key: "weight",   whistler: null, bandit: null, strip: null },
-      { key: "colors",   whistler: "9",  bandit: "3",  strip: "3" },
-      { key: "price",    whistler: "@price", bandit: "@price", strip: "@price" }   // "@price" usa o preço do produto acima
+      { key: "material", strip: "AL6061 T6", whistler: "AL6061 T6", naja: "AL6061 T6", bandit: "AL6061 T6" },
+      { key: "sizes",    strip: null, whistler: null, naja: null, bandit: null },
+      { key: "wheel",    strip: "26\u201d", whistler: { en: "26\u201d / 27.5\u201d", pt: "26\u201d / 27,5\u201d", es: "26\u201d / 27,5\u201d" }, naja: { en: "26\u201d / 27.5\u201d", pt: "26\u201d / 27,5\u201d", es: "26\u201d / 27,5\u201d" }, bandit: { en: "26\u201d / 27.5\u201d", pt: "26\u201d / 27,5\u201d", es: "26\u201d / 27,5\u201d" } },
+      { key: "weight",   strip: null, whistler: null, naja: null, bandit: null },
+      { key: "colors",   strip: "3", whistler: "9", naja: "8", bandit: "3" },
+      { tier: "fcl40" }, { tier: "fcl40mix" }, { tier: "fcl20" }, { tier: "lcl" }
     ]
   },
 
   /* ---------- PORTUGUÊS ---------- */
   pt: {
     meta: {
-      title: "Hupi · Quadros 2027 — Whistler, Bandit e Strip",
-      description: "Apresentação comercial da linha de quadros Hupi 2027 para lojistas: Whistler, Bandit e Strip."
+      title: "HUPI · Quadros 2027 - Naja, Whistler, Strip e Bandit",
+      description: "Apresentação comercial da linha de quadros Hupi 2027 para exportação: Naja, Whistler, Strip e Bandit"
     },
     ui: {
       tbc: "a confirmar",
@@ -89,7 +120,7 @@ window.HUPI_CONTENT = {
       prev: "Cor anterior",
       next: "Próxima cor",
       backTop: "Voltar ao início",
-      priceFrom: "Preço sugerido",
+      priceFrom: "Preço sugerido (USD)",
       pricePh: "valor de exemplo",
       noscript: "Esta apresentação precisa de JavaScript ativado."
     },
@@ -98,21 +129,22 @@ window.HUPI_CONTENT = {
       whistler: "Whistler",
       bandit: "Bandit",
       strip: "Strip",
+      naja: "Naja",
       compare: "Comparativo",
-      dealers: "Lojista",
+      dealers: "Lojistas",
       contact: "Contato"
     },
     hero: {
       eyebrow: "Linha de quadros · Apresentação comercial",
       title1: "Quadros",
       title2: "2027",
-      lead: "Três quadros novos para a vitrine da sua loja. Whistler, Bandit e Strip: pintura de impacto, desenho de pista e o DNA Hupi em cada tubo.",
+      lead: "Quatro quadros novos para a vitrine da sua loja. Naja, Whistler, Strip e Bandit: pintura de impacto, desenho de pista e o DNA Hupi em cada tubo.",
       cue: "Role para ver"
     },
-    marquee: "Hupi 2027 · Whistler · Bandit · Strip ·",
+    marquee: "HUPI 2027 · Naja · Whistler · Strip · Bandit ·",
     manifesto: {
-      eyebrow: "A linha",
-      statement: "Quadro bom é o que anda forte na pista e vende sozinho na vitrine.",
+      eyebrow: "Os quadros que você precisa",
+      statement: "Marca forte com qualidade se vende sozinho na vitrine.",
       pairs: [
         ["Agressivo", "sem exagero"],
         ["Colorido", "sem perder a marca"],
@@ -122,14 +154,14 @@ window.HUPI_CONTENT = {
     },
     lineup: {
       eyebrow: "Linha 2027",
-      title: "Três quadros. Uma atitude.",
-      lead: "Cada modelo fala com um tipo de ciclista. Juntos, cobrem a parede da loja do street ao dirt."
+      title: "Quatro quadros. Uma atitude.",
+      lead: "Cada modelo fala com um tipo de cliente. Juntos, cobrem a parede da loja com todas as gamas de preço"
     },
     products: {
       whistler: {
         name: "Whistler",
         tagline: "A referência, renovada.",
-        desc: "O quadro mais conhecido da Hupi chega à versão 9 com gráficos limpos, acentos em neon e acabamento de alto brilho. Desenho testado, visual novo.",
+        desc: "O quadro mais antigo da HUPI chega à versão 9 com gráficos limpos, acentos em neon e acabamento de alto brilho. Desenho testado, visual novo.",
         highlights: ["Versão 9 do quadro mais conhecido da marca", "Gráfico com respingo e filete fino", "Nove cores para montar a grade"],
         colors: { amarelo: "Amarelo", azul: "Azul + neon", branco: "Branco", cinza: "Cinza + azul", prata: "Prata", raw: "Alumínio raw", roxo: "Roxo", vinho: "Vinho", preto: "Preto + vermelho" }
       },
@@ -138,14 +170,21 @@ window.HUPI_CONTENT = {
         tagline: "Novo. Barulhento. Anos 90.",
         desc: "O lançamento da linha. Raio, listras em degradê e textura de spray inspirados no BMX dos anos 80 e 90, com a marca Hupi grande no tubo inferior.",
         highlights: ["Lançamento 2027", "Gráfico retrô: raio, listras e spray", "Peça de vitrine que puxa o olhar"],
-        colors: { "preto-azul": "Preto + azul", "preto-neon": "Preto fosco + neon", "roxo-sunset": "Roxo + pôr do sol" }
+        colors: { "preto-dourado": "Preto + dourado", "preto-azul": "Preto + azul", "preto-rosa": "Preto + rosa" }
       },
       strip: {
         name: "Strip",
-        tagline: "Cultura de rua no tubo.",
-        desc: "Bicolor com grafismo de tag e pichação. Visual urbano para quem anda na rua e no skatepark, em combinações que funcionam em qualquer montagem.",
-        highlights: ["Pintura bicolor", "Grafismo de tag em toda a frente", "Combina com qualquer componente"],
+        tagline: "A porta de entrada",
+        desc: "O quadro mais novo da HUPI chega à segunda versão com gráficos limpos, acentos em neon e acabamento de alto brilho. Desenho testado, visual novo.",
+        highlights: ["O começo", "Desenhando por Mess Creative Studio", "Três cores para montar a grade"],
         colors: { "preto-azul": "Preto + azul", "preto-branco": "Preto + branco", "preto-rosa": "Preto + rosa" }
+      },
+      naja: {
+        name: "Naja",
+        tagline: "O querido de todos",
+        desc: "Versão 2 do modelo 2.0 com novas cores",
+        highlights: ["Lançamento 2027", "Novas Cores", "O mais aguardado sempre"],
+        colors: { azul: "Azul céu", militar: "Verde militar", areia: "Areia", chumbo: "Chumbo", preto: "Preto", prata: "Prata", limao: "Verde limão", roxo: "Roxo" }
       }
     },
     compare: {
@@ -160,17 +199,17 @@ window.HUPI_CONTENT = {
         sizes: "Tamanhos",
         weight: "Peso do quadro",
         colors: "Cores",
-        price: "Preço sugerido"
+        price: "Preço (USD)"
       }
     },
     dealers: {
       eyebrow: "Para o lojista",
       title: "Por que ter a linha 2027 na loja",
       reasons: [
-        ["Vitrine que chama", "Quinze combinações de cor entre os três modelos. Dá para montar uma parede inteira sem repetir."],
-        ["Público certo para cada modelo", "Whistler para quem já conhece a marca, Bandit para quem quer novidade, Strip para o ciclista de rua."],
+        ["Gama completa", "Com os nossos quatro quadros podemos atender todos os orçamentos dos clientes para as montagens."],
+        ["Público certo para cada modelo", "Strip para entrantes no esporte, Whistler para quem já conhece a marca, Bandit para quem quer novidade, Naja para quem é fã."],
         ["Material de venda pronto", "Fotos e renders em alta para site, redes sociais e ponto de venda, junto com o pedido."],
-        ["Marca que o cliente procura", "Hupi já é nome conhecido em dirt e street. O quadro novo chega com demanda."]
+        ["Marca que o cliente procura", "A real é que todo mundo quer uma HUPI. E agora você tem quatro modelos para oferecer."]
       ],
       stepsTitle: "Como comprar",
       steps: [
@@ -188,18 +227,18 @@ window.HUPI_CONTENT = {
       lead: "Fale com o comercial da Hupi para reservar modelos, cores e quantidades antes da abertura da pré-venda.",
       email: "Enviar e-mail",
       whatsapp: "Chamar no WhatsApp",
-      msg: "Olá! Quero saber mais sobre os quadros Hupi 2027 (Whistler, Bandit e Strip)."
+      msg: "Olá! Quero saber mais sobre os quadros HUPI 2027 (Naja, Whistler, Strip e Bandit)."
     },
     footer: {
-      rights: "Hupi · Quadros 2027. Imagens ilustrativas; cores e grafismos podem variar no produto final."
+      rights: "Hupi · Quadros 2027. Todos os preços em dólares americanos (USD). Imagens ilustrativas; cores e grafismos podem variar no produto final."
     }
   },
 
-  /* ---------- ENGLISH ---------- */
+  /* ---------- ENGLISH (idioma padrão) ---------- */
   en: {
     meta: {
-      title: "Hupi · 2027 Frames — Whistler, Bandit and Strip",
-      description: "Hupi 2027 frame line-up for retailers: Whistler, Bandit and Strip."
+      title: "HUPI · 2027 Frames - Naja, Whistler, Strip and Bandit",
+      description: "Hupi 2027 frame line-up for export: Naja, Whistler, Strip and Bandit"
     },
     ui: {
       tbc: "TBC",
@@ -212,7 +251,7 @@ window.HUPI_CONTENT = {
       prev: "Previous colour",
       next: "Next colour",
       backTop: "Back to top",
-      priceFrom: "Suggested retail price",
+      priceFrom: "Suggested retail price (USD)",
       pricePh: "sample value",
       noscript: "This presentation needs JavaScript enabled."
     },
@@ -221,6 +260,7 @@ window.HUPI_CONTENT = {
       whistler: "Whistler",
       bandit: "Bandit",
       strip: "Strip",
+      naja: "Naja",
       compare: "Compare",
       dealers: "Retailers",
       contact: "Contact"
@@ -229,13 +269,13 @@ window.HUPI_CONTENT = {
       eyebrow: "Frame line-up · Sales presentation",
       title1: "2027",
       title2: "Frames",
-      lead: "Three new frames for your shop floor. Whistler, Bandit and Strip: loud paint, track-ready geometry and Hupi DNA in every tube.",
+      lead: "Four new frames for your shop floor. Naja, Whistler, Strip and Bandit: loud paint, track-ready geometry and Hupi DNA in every tube.",
       cue: "Scroll to explore"
     },
-    marquee: "Hupi 2027 · Whistler · Bandit · Strip ·",
+    marquee: "HUPI 2027 · Naja · Whistler · Strip · Bandit ·",
     manifesto: {
-      eyebrow: "The line-up",
-      statement: "A good frame rides hard on the track and sells itself on the wall.",
+      eyebrow: "The frames you need",
+      statement: "A strong brand with quality sells itself on the wall.",
       pairs: [
         ["Aggressive", "not overdone"],
         ["Colourful", "still on brand"],
@@ -245,14 +285,14 @@ window.HUPI_CONTENT = {
     },
     lineup: {
       eyebrow: "2027 Line-up",
-      title: "Three frames. One attitude.",
-      lead: "Each model speaks to a different rider. Together they cover your wall from street to dirt."
+      title: "Four frames. One attitude.",
+      lead: "Each model speaks to a different kind of customer. Together they cover your shop wall across every price range."
     },
     products: {
       whistler: {
         name: "Whistler",
         tagline: "The benchmark, renewed.",
-        desc: "Hupi's best-known frame reaches version 9 with clean graphics, neon accents and a high-gloss finish. Proven design, fresh look.",
+        desc: "HUPI's oldest frame reaches version 9 with clean graphics, neon accents and a high-gloss finish. Proven design, fresh look.",
         highlights: ["Version 9 of the brand's best-known frame", "Splash graphics with fine pinstripes", "Nine colours to build your range"],
         colors: { amarelo: "Yellow", azul: "Blue + neon", branco: "White", cinza: "Grey + blue", prata: "Silver", raw: "Raw aluminium", roxo: "Purple", vinho: "Burgundy", preto: "Black + red" }
       },
@@ -261,14 +301,21 @@ window.HUPI_CONTENT = {
         tagline: "New. Loud. Pure '90s.",
         desc: "The headline launch. Lightning bolts, gradient stripes and spray texture inspired by '80s and '90s BMX, with a big Hupi mark on the down tube.",
         highlights: ["New for 2027", "Retro graphics: bolts, stripes and spray", "A wall piece that pulls people in"],
-        colors: { "preto-azul": "Black + blue", "preto-neon": "Matte black + neon", "roxo-sunset": "Purple + sunset" }
+        colors: { "preto-dourado": "Black + gold", "preto-azul": "Black + blue", "preto-rosa": "Black + pink" }
       },
       strip: {
         name: "Strip",
-        tagline: "Street culture on the tubes.",
-        desc: "Two-tone paint with tag and graffiti graphics. An urban look for street and skatepark riders, in combinations that suit any build.",
-        highlights: ["Two-tone paint", "Tag graphics across the front", "Works with any component kit"],
+        tagline: "The entry point",
+        desc: "HUPI's newest frame reaches its second version with clean graphics, neon accents and a high-gloss finish. Proven design, fresh look.",
+        highlights: ["The beginning", "Designed by Mess Creative Studio", "Three colours to build your range"],
         colors: { "preto-azul": "Black + blue", "preto-branco": "Black + white", "preto-rosa": "Black + pink" }
+      },
+      naja: {
+        name: "Naja",
+        tagline: "Everybody's favourite",
+        desc: "Version 2 of the 2.0 model with new colours",
+        highlights: ["New for 2027", "New colours", "Always the most awaited"],
+        colors: { azul: "Sky blue", militar: "Military green", areia: "Sand", chumbo: "Gunmetal", preto: "Black", prata: "Silver", limao: "Lime green", roxo: "Purple" }
       }
     },
     compare: {
@@ -283,17 +330,17 @@ window.HUPI_CONTENT = {
         sizes: "Sizes",
         weight: "Frame weight",
         colors: "Colours",
-        price: "Suggested retail price"
+        price: "Price (USD)"
       }
     },
     dealers: {
       eyebrow: "For retailers",
       title: "Why stock the 2027 line-up",
       reasons: [
-        ["A wall that stops people", "Fifteen colourways across three models. Fill a whole wall without repeating one."],
-        ["The right rider for each model", "Whistler for Hupi regulars, Bandit for riders who want something new, Strip for street riders."],
+        ["Complete range", "With our four frames we can serve every customer budget for their builds."],
+        ["The right rider for each model", "Strip for riders entering the sport, Whistler for those who already know the brand, Bandit for those who want something new, Naja for the fans."],
         ["Sales material included", "High-res photos and renders for your website, social media and shop floor, delivered with the order."],
-        ["A brand riders ask for", "Hupi is a known name in dirt and street. The new frames arrive with demand already built."]
+        ["A brand riders ask for", "The truth is, everybody wants a HUPI. And now you have four models to offer."]
       ],
       stepsTitle: "How to order",
       steps: [
@@ -311,10 +358,141 @@ window.HUPI_CONTENT = {
       lead: "Talk to the Hupi sales team to reserve models, colours and quantities before pre-orders open.",
       email: "Send an email",
       whatsapp: "Message on WhatsApp",
-      msg: "Hi! I'd like to know more about the Hupi 2027 frames (Whistler, Bandit and Strip)."
+      msg: "Hi! I'd like to know more about the HUPI 2027 frames (Naja, Whistler, Strip and Bandit)."
     },
     footer: {
-      rights: "Hupi · 2027 Frames. Images for illustration; colours and graphics may vary on the final product."
+      rights: "Hupi · 2027 Frames. All prices in US dollars (USD). Images for illustration; colours and graphics may vary on the final product."
+    }
+  },
+
+  /* ---------- ESPAÑOL ---------- */
+  es: {
+    meta: {
+      title: "HUPI · Cuadros 2027 - Naja, Whistler, Strip y Bandit",
+      description: "Presentación comercial de la línea de cuadros Hupi 2027 para exportación: Naja, Whistler, Strip y Bandit"
+    },
+    ui: {
+      tbc: "por confirmar",
+      skip: "Saltar al contenido",
+      menu: "Menú",
+      close: "Cerrar",
+      lang: "Idioma",
+      colorway: "Color",
+      of: "de",
+      prev: "Color anterior",
+      next: "Siguiente color",
+      backTop: "Volver al inicio",
+      priceFrom: "Precio sugerido (USD)",
+      pricePh: "valor de ejemplo",
+      noscript: "Esta presentación necesita JavaScript activado."
+    },
+    nav: {
+      lineup: "Línea 2027",
+      whistler: "Whistler",
+      bandit: "Bandit",
+      strip: "Strip",
+      naja: "Naja",
+      compare: "Comparativo",
+      dealers: "Tiendas",
+      contact: "Contacto"
+    },
+    hero: {
+      eyebrow: "Línea de cuadros · Presentación comercial",
+      title1: "Cuadros",
+      title2: "2027",
+      lead: "Cuatro cuadros nuevos para la vitrina de tu tienda. Naja, Whistler, Strip y Bandit: pintura de impacto, diseño de pista y el ADN Hupi en cada tubo.",
+      cue: "Desliza para ver"
+    },
+    marquee: "HUPI 2027 · Naja · Whistler · Strip · Bandit ·",
+    manifesto: {
+      eyebrow: "Los cuadros que necesitas",
+      statement: "Una marca fuerte con calidad se vende sola en la vitrina.",
+      pairs: [
+        ["Agresivo", "sin exagerar"],
+        ["Colorido", "sin perder la marca"],
+        ["Listo para la calle", "y para la pista"],
+        ["Fácil de vender", "difícil de olvidar"]
+      ]
+    },
+    lineup: {
+      eyebrow: "Línea 2027",
+      title: "Cuatro cuadros. Una actitud.",
+      lead: "Cada modelo le habla a un tipo de cliente. Juntos cubren la pared de la tienda con todas las gamas de precio."
+    },
+    products: {
+      whistler: {
+        name: "Whistler",
+        tagline: "La referencia, renovada.",
+        desc: "El cuadro más antiguo de HUPI llega a la versión 9 con gráficos limpios, acentos en neón y acabado de alto brillo. Diseño probado, look nuevo.",
+        highlights: ["Versión 9 del cuadro más conocido de la marca", "Gráfico con salpicadura y filete fino", "Nueve colores para armar la gama"],
+        colors: { amarelo: "Amarillo", azul: "Azul + neón", branco: "Blanco", cinza: "Gris + azul", prata: "Plata", raw: "Aluminio raw", roxo: "Morado", vinho: "Vino", preto: "Negro + rojo" }
+      },
+      bandit: {
+        name: "Bandit",
+        tagline: "Nuevo. Ruidoso. Años 90.",
+        desc: "El lanzamiento de la línea. Rayo, rayas en degradé y textura de spray inspirados en el BMX de los años 80 y 90, con la marca Hupi grande en el tubo inferior.",
+        highlights: ["Lanzamiento 2027", "Gráfico retro: rayo, rayas y spray", "Una pieza de vitrina que atrae las miradas"],
+        colors: { "preto-dourado": "Negro + dorado", "preto-azul": "Negro + azul", "preto-rosa": "Negro + rosa" }
+      },
+      strip: {
+        name: "Strip",
+        tagline: "La puerta de entrada",
+        desc: "El cuadro más nuevo de HUPI llega a la segunda versión con gráficos limpios, acentos en neón y acabado de alto brillo. Diseño probado, look nuevo.",
+        highlights: ["El comienzo", "Diseñado por Mess Creative Studio", "Tres colores para armar la gama"],
+        colors: { "preto-azul": "Negro + azul", "preto-branco": "Negro + blanco", "preto-rosa": "Negro + rosa" }
+      },
+      naja: {
+        name: "Naja",
+        tagline: "El favorito de todos",
+        desc: "Versión 2 del modelo 2.0 con nuevos colores",
+        highlights: ["Lanzamiento 2027", "Nuevos colores", "El más esperado de siempre"],
+        colors: { azul: "Azul cielo", militar: "Verde militar", areia: "Arena", chumbo: "Plomo", preto: "Negro", prata: "Plata", limao: "Verde limón", roxo: "Morado" }
+      }
+    },
+    compare: {
+      eyebrow: "Comparativo",
+      title: "Lado a lado",
+      lead: "Ficha técnica resumida para orientar la compra. Los valores marcados “por confirmar” se definirán con Hupi antes de la preventa.",
+      model: "Modelo",
+      rows: {
+        use: "Uso indicado",
+        material: "Material",
+        wheel: "Rodado",
+        sizes: "Tallas",
+        weight: "Peso del cuadro",
+        colors: "Colores",
+        price: "Precio (USD)"
+      }
+    },
+    dealers: {
+      eyebrow: "Para la tienda",
+      title: "Por qué tener la línea 2027 en tu tienda",
+      reasons: [
+        ["Gama completa", "Con nuestros cuatro cuadros podemos atender todos los presupuestos de los clientes para sus armados."],
+        ["El público correcto para cada modelo", "Strip para quien se inicia en el deporte, Whistler para quien ya conoce la marca, Bandit para quien busca novedad, Naja para los fans."],
+        ["Material de venta listo", "Fotos y renders en alta para web, redes sociales y punto de venta, junto con el pedido."],
+        ["La marca que el cliente busca", "La verdad es que todo el mundo quiere una HUPI. Y ahora tienes cuatro modelos para ofrecer."]
+      ],
+      stepsTitle: "Cómo comprar",
+      steps: [
+        ["Preventa", "Reserva tu surtido de modelos y colores.", null],
+        ["Pedido", "Confirmación de cantidades y condiciones.", null],
+        ["Producción", "Fabricación y pintura del lote 2027.", null],
+        ["Entrega", "Cuadros en tu tienda, listos para armar.", null]
+      ],
+      stepWhen: "Cuándo"
+    },
+    contact: {
+      eyebrow: "Próximo paso",
+      title1: "Asegura tu",
+      title2: "surtido 2027",
+      lead: "Habla con el equipo comercial de Hupi para reservar modelos, colores y cantidades antes de la apertura de la preventa.",
+      email: "Enviar correo",
+      whatsapp: "Escribir por WhatsApp",
+      msg: "¡Hola! Quiero saber más sobre los cuadros HUPI 2027 (Naja, Whistler, Strip y Bandit)."
+    },
+    footer: {
+      rights: "Hupi · Cuadros 2027. Todos los precios en dólares estadounidenses (USD). Imágenes ilustrativas; colores y grafismos pueden variar en el producto final."
     }
   }
 };
